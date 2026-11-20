@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
-import { Languages, Smartphone, Calculator, CheckCircle2, Download, MoreVertical, Share2, ExternalLink, X, ChevronRight, Phone, ShoppingBag } from 'lucide-react';
+import { Languages, Smartphone, Calculator, CheckCircle2, Download, MoreVertical, Share2, ExternalLink, X, ChevronRight, Phone, ShoppingBag, Box } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -331,11 +331,11 @@ export default function App() {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen p-6 md:p-12" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+    <div className="flex items-start justify-center min-h-screen px-5 pt-4 pb-8 sm:px-6 sm:pt-6 md:px-12 md:pt-8 md:pb-12" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-5xl flex flex-col gap-10 relative pt-12 sm:pt-0"
+        className="w-full max-w-5xl flex flex-col gap-8 sm:gap-10 relative"
       >
         {/* Header Section */}
         <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6">
@@ -353,35 +353,36 @@ export default function App() {
             <div className="hidden md:flex px-6 py-2 rounded-full surface-inset text-sm font-medium text-primary">
               v2.8.0 • Standalone Mode
             </div>
-            
-            <div className="relative">
-              <button 
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="w-12 h-12 rounded-xl surface-card text-slate-700 flex items-center justify-center transition-all hover:bg-black/5 active:scale-95"
-                title={texts.more}
-              >
-                <MoreVertical size={24} className="text-primary" />
-              </button>
-              
-              <AnimatePresence>
-                {isMenuOpen && (
-                  <div className="fixed inset-0 z-[100] flex items-center justify-center p-6">
-                    <motion.div 
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      className="absolute inset-0 bg-black/40 backdrop-blur-[2px]"
-                      onClick={() => {
-                        setIsMenuOpen(false);
-                        setIsLangMenuOpen(false);
-                      }}
-                    />
-                    <motion.div 
-                      initial={{ opacity: 0, scale: 0.9, y: 20 }}
-                      animate={{ opacity: 1, scale: 1, y: 0 }}
-                      exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                      className="relative w-full max-w-[280px] bg-bg-neumorphic rounded-[32px] shadow-2xl py-4 overflow-hidden border border-white/20"
-                    >
+
+            <div className="flex items-center gap-3.5" dir="ltr">
+              <div className="relative">
+                <button 
+                  onClick={() => setIsMenuOpen(!isMenuOpen)}
+                  className="w-12 h-12 rounded-xl surface-card text-slate-700 flex items-center justify-center transition-all hover:bg-black/5 active:scale-95"
+                  title={texts.more}
+                >
+                  <MoreVertical size={24} className="text-primary" />
+                </button>
+                
+                <AnimatePresence>
+                  {isMenuOpen && (
+                    <div className="fixed inset-0 z-[100] flex items-center justify-center p-6" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+                      <motion.div 
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="absolute inset-0 bg-black/40 backdrop-blur-[2px]"
+                        onClick={() => {
+                          setIsMenuOpen(false);
+                          setIsLangMenuOpen(false);
+                        }}
+                      />
+                      <motion.div 
+                        initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                        className="relative w-full max-w-[280px] bg-bg-neumorphic rounded-[32px] shadow-2xl py-4 overflow-hidden border border-white/20"
+                      >
                       {/* Main Menu Items */}
                       {!isLangMenuOpen ? (
                         <div className="flex flex-col">
@@ -461,6 +462,26 @@ export default function App() {
                   </div>
                 )}
               </AnimatePresence>
+              </div>
+
+              <a
+                href="https://majlis-studio-six.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Majlis Studio"
+                aria-label="Majlis Studio"
+                className="group relative h-11 px-3.5 rounded-xl flex items-center justify-center gap-2 overflow-hidden bg-gradient-to-b from-[#edf1f7] via-[#e0e5ec] to-[#d3d9e3] border border-t-white/95 border-l-white/80 border-r-[#c8cfd8] border-b-[#aeb6c2] shadow-[0_4px_0_#b5bcc6,6px_8px_14px_#bec3c9,-6px_-6px_12px_#ffffff,inset_0_1px_1px_#ffffff] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[0_5px_0_#b5bcc6,8px_10px_18px_#bec3c9,-6px_-6px_14px_#ffffff,inset_0_1px_2px_#ffffff] active:translate-y-[3px] active:shadow-[0_1px_0_#b5bcc6,2px_3px_6px_#bec3c9,-2px_-2px_6px_#ffffff,inset_2px_2px_5px_#bec3c9,inset_-2px_-2px_5px_#ffffff]"
+              >
+                <span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/50 to-transparent rounded-t-[10px]" />
+                <Box
+                  size={16}
+                  strokeWidth={2.3}
+                  className="relative z-10 shrink-0 text-primary drop-shadow-[0_1px_0_#ffffff] transition-transform duration-200 group-hover:scale-110"
+                />
+                <span className="relative z-10 text-[11px] sm:text-xs font-bold tracking-wide text-slate-700 whitespace-nowrap drop-shadow-[0_1px_0_rgba(255,255,255,0.9)] group-hover:text-primary transition-colors">
+                  Majlis Studio
+                </span>
+              </a>
             </div>
           </div>
         </header>
